@@ -21,10 +21,12 @@ A reusable proof-of-concept showing how **Cursor AI** accelerates common **Dell 
 
 ## Quick Start
 
+> **New to this POC?** See **[docs/USAGE_GUIDE.md](docs/USAGE_GUIDE.md)** for the full end-to-end guide, recommended title, and role-based usage.
+
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/boomi-cursor-ai-poc.git
+git clone https://github.com/Naveen2131/boomi-cursor-ai-poc.git
 cd boomi-cursor-ai-poc
 python -m venv .venv
 .venv\Scripts\activate        # Windows
@@ -51,7 +53,7 @@ Output: `output/docs/Order_Sync_Main.md` — shape inventory, connectors, and AI
 
 ### 4. Validate deployment readiness
 
-After filling the checklist, export a summary and validate:
+The checklist generator also writes `output/checklist_summary.json`. After updating checklist statuses (in Excel or in the script), validate:
 
 ```bash
 python scripts/validate_deployment_readiness.py --summary output/checklist_summary.json
@@ -75,6 +77,7 @@ See [docs/CURSOR_AI_WORKFLOWS.md](docs/CURSOR_AI_WORKFLOWS.md) for step-by-step 
 boomi-cursor-ai-poc/
 ├── README.md                          # You are here
 ├── docs/
+│   ├── USAGE_GUIDE.md                 # Start here — full how-to guide
 │   ├── AI_ENABLEMENT_USE_CASE.md      # Business case (for leadership)
 │   ├── DEMO_SCRIPT.md                 # 15-minute presentation script
 │   └── CURSOR_AI_WORKFLOWS.md         # Hands-on Cursor workflows
@@ -98,9 +101,10 @@ boomi-cursor-ai-poc/
 
 For your AI enablement submission, share:
 
-1. **[docs/AI_ENABLEMENT_USE_CASE.md](docs/AI_ENABLEMENT_USE_CASE.md)** — business problem, solution, benefits
-2. **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)** — live demo walkthrough
-3. This README — technical setup for adopters
+1. **[docs/USAGE_GUIDE.md](docs/USAGE_GUIDE.md)** — how to use the POC (start here for adopters)
+2. **[docs/AI_ENABLEMENT_USE_CASE.md](docs/AI_ENABLEMENT_USE_CASE.md)** — business problem, solution, benefits
+3. **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)** — live demo walkthrough
+4. This README — technical quick start
 
 ---
 
