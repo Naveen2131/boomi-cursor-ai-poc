@@ -10,8 +10,10 @@ build/
 output/
 
 # Secrets and real exports — never commit
-*.env
-.env.*
+.env
+.env.local
+.env.*.local
+!.env.example
 credentials*
 *secret*
 *password*

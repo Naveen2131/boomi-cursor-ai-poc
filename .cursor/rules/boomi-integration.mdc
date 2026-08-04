@@ -54,7 +54,8 @@ When documenting a Boomi process, always include:
 - Output artifacts go to `output/` (gitignored)
 - Sample/synthetic data only in `samples/`
 - Use `pathlib.Path` for file paths
-- Scripts must run without network access
+- Scripts must run without network access (except Phase 2 API scripts when `.env` is configured)
+- Never read or suggest committing `.env` — credentials stay local only
 
 ## Review checklist items
 

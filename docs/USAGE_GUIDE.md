@@ -218,7 +218,36 @@ The sample checklist includes pending items, so you will likely see **NO-GO** �
 1. Pilot with one real (sanitized) process and one real release checklist.
 2. Customize `config/release_example.json` and team rules in `.cursor/rules/boomi-integration.mdc`.
 3. Add domain-specific prompts under `prompts/` (B2B EDI, API review, etc.).
-4. Connect Boomi Platform API for automated XML export (Phase 2).
+4. **Phase 2:** Connect to Boomi Platform API — see [PHASE2_BOOMI_API.md](PHASE2_BOOMI_API.md).
+
+---
+
+## Phase 2: Connect to your Boomi account (optional)
+
+Phase 1 works **without** any Boomi credentials (manual XML export).  
+Phase 2 adds automated download via the **Boomi Platform API**.
+
+### Setup (one-time)
+
+```powershell
+copy .env.example .env
+# Edit .env with your Account ID, email, and API token
+pip install -r requirements.txt
+```
+
+### Fetch a process from Boomi
+
+```powershell
+python scripts/fetch_boomi_component.py YOUR-COMPONENT-UUID --analyze
+```
+
+| File | Purpose |
+|------|---------|
+| `.env.example` | Template (safe to commit) |
+| `.env` | Your credentials (**never commit**) |
+| `exports/` | Downloaded XML (gitignored) |
+
+Full guide: **[PHASE2_BOOMI_API.md](PHASE2_BOOMI_API.md)** — token creation, component ID, troubleshooting.
 
 ---
 

@@ -77,6 +77,8 @@ Enterprise integrations built on **Dell Boomi** require significant manual effor
   Teaches the AI team conventions: no secrets in chat, Boomi naming, deployment phases.
 5. **Prompt library** (`prompts/`)
   Reusable prompts for documentation, readiness review, error analysis, and map review.
+6. **Boomi API client** (`scripts/boomi_api.py`, `scripts/fetch_boomi_component.py`) — Phase 2
+  Downloads component XML from your Boomi account using a local `.env` file. See [PHASE2_BOOMI_API.md](PHASE2_BOOMI_API.md).
 
 
 
@@ -128,15 +130,15 @@ Enterprise integrations built on **Dell Boomi** require significant manual effor
 - [ ] One real (sanitized) process documented end-to-end
 - [ ] One release checklist generated and validated
 - [ ] 15-minute demo delivered to integration team
-- [ ] Feedback collected for Phase 2 (CI/CD hook, Boomi API integration)
+- [ ] Feedback collected for Phase 3 (bulk export, scheduled backup, CI with Boomi secrets)
 
 ---
 
 
 
-## 5. Next Steps (Post-POC)
+## Post-POC (Phase 2 — now available)
 
-1. Connect to **Boomi Platform API** for automated XML pull (no manual export)
+1. Connect to **Boomi Platform API** for automated XML pull — see [PHASE2_BOOMI_API.md](PHASE2_BOOMI_API.md)
 2. Add **GitHub Actions** job to validate checklist on pull requests
 3. Extend prompts for **map/profile review** and **B2B EDI** processes
 4. Pilot with one squad for 1 sprint; measure time savings

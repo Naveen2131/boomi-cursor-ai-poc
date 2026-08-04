@@ -69,6 +69,19 @@ Open this repo in **Cursor IDE**. The `.cursor/rules/` file teaches the AI your 
 
 See [docs/CURSOR_AI_WORKFLOWS.md](docs/CURSOR_AI_WORKFLOWS.md) for step-by-step demo flows.
 
+### 6. Phase 2 — Connect to your Boomi account (optional)
+
+To pull process XML automatically via the **Boomi Platform API** (no manual export):
+
+1. Copy `.env.example` → `.env` and add your Account ID, email, and API token
+2. Run:
+
+```bash
+python scripts/fetch_boomi_component.py YOUR-COMPONENT-UUID --analyze
+```
+
+See **[docs/PHASE2_BOOMI_API.md](docs/PHASE2_BOOMI_API.md)** for full setup, token creation, and troubleshooting.
+
 ---
 
 ## Repository Structure
@@ -78,6 +91,7 @@ boomi-cursor-ai-poc/
 ├── README.md                          # You are here
 ├── docs/
 │   ├── USAGE_GUIDE.md                 # Start here — full how-to guide
+│   ├── PHASE2_BOOMI_API.md            # Boomi Platform API setup (.env)
 │   ├── AI_ENABLEMENT_USE_CASE.md      # Business case (for leadership)
 │   ├── DEMO_SCRIPT.md                 # 15-minute presentation script
 │   └── CURSOR_AI_WORKFLOWS.md         # Hands-on Cursor workflows
@@ -88,7 +102,9 @@ boomi-cursor-ai-poc/
 ├── scripts/                           # Runnable automation
 │   ├── generate_boomi_checklist.py
 │   ├── analyze_process_export.py
-│   └── validate_deployment_readiness.py
+│   ├── validate_deployment_readiness.py
+│   ├── boomi_api.py                   # Phase 2 API client
+│   └── fetch_boomi_component.py       # Phase 2 download from Boomi
 ├── config/
 │   └── release_example.json           # Customize per release
 ├── output/                            # Generated artifacts (gitignored)
@@ -111,6 +127,7 @@ For your AI enablement submission, share:
 ## Security Notes
 
 - **Never** commit real credentials, connection strings, or production XML with secrets.
+- Copy `.env.example` to `.env` for Phase 2 API access — `.env` is gitignored.
 - Sample exports in `samples/` are **synthetic** and contain no real endpoints or keys.
 - Checklists reference vault paths only — never paste passwords into Excel or chat.
 
