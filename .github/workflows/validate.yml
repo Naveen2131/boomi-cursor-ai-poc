@@ -1,0 +1,39 @@
+# GitHub Actions — optional CI for the Boomi + Cursor AI POC
+
+name: Validate POC Scripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate deployment checklist
+        run: python scripts/generate_boomi_checklist.py
+
+      - name: Analyze sample process export
+        run: python scripts/analyze_process_export.py samples/process-export/Order_Sync_Main__process.xml
+
+      - name: Validate deployment readiness
+        run: python scripts/validate_deployment_readiness.py --summary output/checklist_summary.json
+        continue-on-error: true
+
+      - name: Upload generated artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: poc-output
+          path: output/
+          retention-days: 7

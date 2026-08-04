@@ -1,0 +1,23 @@
+{
+  "change_id": "CHG-2026-01482",
+  "package_name": "ORDERS-INT-v2.4.1",
+  "environment": "PROD",
+  "deploy_window": "2026-07-28 22:00-23:00 IST",
+  "target_runtime": "PROD-Molecule-East",
+  "rollback_package": "PKG-ORDERS-240 / rev 40",
+  "go_no_go_threshold": "Abort if >5% error rate in 15 min",
+  "release_manager": "Jane Doe",
+  "processes": [
+    "Order_Sync_Main",
+    "Order_Ack_Listener"
+  ],
+  "connections": [
+    "SAP_S4_PROD",
+    "SFTP_Orders_PROD"
+  ],
+  "wiki_links": {
+    "rollback_runbook": "Confluence: Boomi-RB-Orders-v2",
+    "uat_signoff": "UAT-SIGNOFF-882.pdf"
+  },
+  "notes": "Replace all values before use. Do not store secrets in this file."
+}

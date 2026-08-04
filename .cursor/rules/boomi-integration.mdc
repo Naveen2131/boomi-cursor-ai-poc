@@ -1,0 +1,72 @@
+---
+description: Boomi integration development standards for AI-assisted work in this repo
+globs:
+  - "**/*.xml"
+  - "**/*.py"
+  - "**/*.md"
+  - "**/*.json"
+alwaysApply: true
+---
+
+# Boomi Integration — AI Assistant Rules
+
+You are assisting Boomi (Dell Boomi AtomSphere) integration developers. Follow these rules in every response.
+
+## Security (non-negotiable)
+
+- NEVER suggest storing, generating, or pasting real passwords, API keys, tokens, or private keys.
+- Reference vault paths (e.g., CyberArk, Azure Key Vault) instead of literal credentials.
+- Warn if user pastes content that looks like secrets; recommend rotation.
+- Treat all XML exports and logs as potentially sensitive — redact customer PII in examples.
+
+## Boomi terminology
+
+- **Process** — orchestration with shapes (start, stop, connector, map, decision, etc.)
+- **Map** — data transformation between profiles
+- **Profile** — data structure (JSON, XML, flat file)
+- **Connection** — connector-settings component
+- **DPP** — Dynamic Process Property
+- **Atom / Molecule** — runtime execution environment
+- **Package** — deployable bundle attached to an Environment
+
+## Deployment phases (in order)
+
+1. Deployment Info → 2. Source Control → 3. Inventory → 4. Runtime →
+5. Connections → 6. Extensions → 7. Pre-Deploy → 8. Deploy Steps →
+9. Validation → 10. Rollback → 11. Sign-Off
+
+Pre-Deploy must be complete before Deploy Steps. Validation before Sign-Off.
+
+## Documentation standards
+
+When documenting a Boomi process, always include:
+
+1. **Purpose** — business outcome in one paragraph
+2. **Trigger** — schedule, listener, or manual
+3. **Data flow** — source → transforms → destination
+4. **Error handling** — try/catch, retry, alerting shapes
+5. **Dependencies** — connections, subprocesses, maps, external systems
+6. **Operational notes** — replay, idempotency, maintenance windows
+
+## Code and script conventions (this repo)
+
+- Python 3.10+ with type hints
+- Output artifacts go to `output/` (gitignored)
+- Sample/synthetic data only in `samples/`
+- Use `pathlib.Path` for file paths
+- Scripts must run without network access
+
+## Review checklist items
+
+When reviewing deployment readiness, flag as **blocking** if incomplete:
+
+- UAT sign-off, CAB approval (PROD), connection tests, rollback package identified
+- Credentials rotated/referenced via vault, runtime health check
+- In-flight transactions drained before cutover
+
+## Response style
+
+- Be specific to Boomi shapes and connectors found in attached XML
+- Prefer tables for inventories (shapes, connections, maps)
+- Give actionable next steps, not generic integration advice
+- When uncertain about a shape's purpose, say so and suggest verification in Boomi UI

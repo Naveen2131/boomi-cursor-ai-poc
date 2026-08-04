@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SYNTHETIC SAMPLE — for POC demonstration only.
+  No real credentials, endpoints, or customer data.
+  Structure mirrors Boomi Component export format.
+-->
+<bns:Component xmlns:bns="http://api.platform.boomi.com/"
+    componentId="a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    version="47"
+    name="Order_Sync_Main"
+    type="process"
+    createdDate="2025-03-15T10:00:00Z"
+    createdBy="dev@example.com"
+    modifiedDate="2026-07-20T14:30:00Z"
+    modifiedBy="dev@example.com"
+    folderName="Orders Integration"
+    folderId="folder-001">
+  <bns:description>Syncs inbound orders from SFTP to SAP S/4HANA. POC sample process.</bns:description>
+  <bns:object>
+    <process allowSimultaneous="false" enableUserLog="false" processType="integration" version="3">
+      <shapes>
+        <shape image="start_icon" name="shape1" shapetype="start" userlabel="SFTP Poll" x="64.0" y="112.0">
+          <configuration>
+            <connectoraction actionType="Listen" connectorType="ftp" operationId="op-listen-001">
+              <parameters>
+                <parametervalue key="directory" value="/inbound/orders"/>
+                <parametervalue key="fileNameFilter" value="ORDER_*.json"/>
+              </parameters>
+              <connectionId>conn-sftp-orders-prod</connectionId>
+            </connectoraction>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape1.dragpoint1" toShape="shape2" x="176.0" y="120.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="documentproperties_icon" name="shape2" shapetype="documentproperties" userlabel="Set DPP" x="192.0" y="112.0">
+          <configuration>
+            <documentproperties>
+              <property defaultValue="S4HANA_PROD" name="DPP_TARGET_SYSTEM" propertyId="dpp-001"/>
+              <property defaultValue="500" name="DPP_BATCH_SIZE" propertyId="dpp-002"/>
+            </documentproperties>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape2.dragpoint1" toShape="shape3" x="304.0" y="120.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="map_icon" name="shape3" shapetype="map" userlabel="JSON to SAP IDoc" x="320.0" y="112.0">
+          <configuration>
+            <map mapId="map-order-json-to-idoc" mapName="Map_Order_JSON_to_IDoc"/>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape3.dragpoint1" toShape="shape4" x="432.0" y="120.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="connectoraction_icon" name="shape4" shapetype="connectoraction" userlabel="Send to SAP" x="448.0" y="112.0">
+          <configuration>
+            <connectoraction actionType="Send" connectorType="sap" operationId="op-send-idoc">
+              <connectionId>conn-sap-s4-prod</connectionId>
+            </connectoraction>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape4.dragpoint1" toShape="shape5" x="560.0" y="120.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="decision_icon" name="shape5" shapetype="decision" userlabel="SAP Success?" x="576.0" y="112.0">
+          <configuration>
+            <decision comparison="equals" property="meta.base.applicationstatuscode" value="0"/>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape5.dragpoint1" toShape="shape6" x="688.0" y="96.0"/>
+            <dragpoint name="shape5.dragpoint2" toShape="shape7" x="688.0" y="144.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="connectoraction_icon" name="shape6" shapetype="connectoraction" userlabel="Archive Success" x="704.0" y="88.0">
+          <configuration>
+            <connectoraction actionType="Send" connectorType="ftp" operationId="op-archive">
+              <parameters>
+                <parametervalue key="directory" value="/archive/orders/success"/>
+              </parameters>
+              <connectionId>conn-sftp-orders-prod</connectionId>
+            </connectoraction>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape6.dragpoint1" toShape="shape8" x="816.0" y="112.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="connectoraction_icon" name="shape7" shapetype="connectoraction" userlabel="Move to Error" x="704.0" y="136.0">
+          <configuration>
+            <connectoraction actionType="Send" connectorType="ftp" operationId="op-error">
+              <parameters>
+                <parametervalue key="directory" value="/archive/orders/error"/>
+              </parameters>
+              <connectionId>conn-sftp-orders-prod</connectionId>
+            </connectoraction>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape7.dragpoint1" toShape="shape9" x="816.0" y="144.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="notify_icon" name="shape9" shapetype="notify" userlabel="Alert Ops" x="832.0" y="136.0">
+          <configuration>
+            <notify message="Order sync failed for document ${document.property.OrderId}" subject="PROD Order Sync Error"/>
+          </configuration>
+          <dragpoints>
+            <dragpoint name="shape9.dragpoint1" toShape="shape8" x="928.0" y="112.0"/>
+          </dragpoints>
+        </shape>
+        <shape image="stop_icon" name="shape8" shapetype="stop" userlabel="" x="848.0" y="104.0">
+          <configuration>
+            <stop continue="true"/>
+          </configuration>
+          <dragpoints/>
+        </shape>
+      </shapes>
+    </process>
+  </bns:object>
+  <bns:processOverrides/>
+</bns:Component>
