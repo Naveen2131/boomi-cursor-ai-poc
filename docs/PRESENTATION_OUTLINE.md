@@ -88,20 +88,20 @@ Boomi XML → GitHub Repo → Python Scripts → Artifacts
 - **75%** faster checklist prep
 - **70%** faster documentation
 - Consistent quality across releases
-- GitLab audit trail
+- GitHub audit trail
 - Faster onboarding
 
 ---
 
 
 
-## Slide 9: What's in GitLab
+## Slide 9: What's on GitHub
 
 - Runnable Python scripts
 - Cursor AI rules & prompt library
 - Sample Boomi XML (synthetic)
 - Demo script & use case doc
-- Optional GitLab CI pipeline
+- Optional GitHub Actions workflow
 
 ---
 
@@ -111,7 +111,7 @@ Boomi XML → GitHub Repo → Python Scripts → Artifacts
 
 1. 2 volunteers for next release pilot
 2. Connect Boomi Platform API (auto-export)
-3. GitLab CI on merge requests
+3. GitHub Actions on pull requests
 4. Measure time savings over 1 sprint
 
 ---
