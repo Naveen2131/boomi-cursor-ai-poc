@@ -3,3 +3,7 @@ openpyxl>=3.1.0
 # Phase 2 — Boomi Platform API (optional)
 requests>=2.31.0
 python-dotenv>=1.0.0
+
+# Web UI
+streamlit>=1.32.0
+pandas>=2.0.0

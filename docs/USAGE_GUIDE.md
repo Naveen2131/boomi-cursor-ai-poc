@@ -52,6 +52,27 @@ Open the cloned folder in **Cursor IDE** as the workspace root. Cursor automatic
 
 ---
 
+## Launch the demo UI
+
+Best for presentations and team demos:
+
+```powershell
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Or double-click **`run_ui.bat`** on Windows.
+
+| UI page | What it does |
+|---------|--------------|
+| **Home** | Overview and recommended 5-min demo flow |
+| **Checklist** | Generate Excel + view progress by phase |
+| **Process Docs** | Analyze sample or uploaded Boomi XML |
+| **Readiness** | GO / NO-GO deployment validation |
+| **Boomi API** | Fetch process XML from your Boomi account (Phase 2) |
+
+---
+
 ## 5-minute quick start (try the POC now)
 
 Run these two commands on the included sample data:

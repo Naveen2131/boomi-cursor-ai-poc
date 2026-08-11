@@ -33,6 +33,16 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+### Launch the demo UI (recommended for presentations)
+
+```bash
+streamlit run app.py
+```
+
+Or on Windows, double-click `run_ui.bat`.
+
+The UI includes: **Checklist generator**, **Process analyzer**, **GO/NO-GO readiness**, and **Boomi API fetch**.
+
 ### 2. Generate a deployment checklist (Excel)
 
 ```bash
@@ -88,6 +98,8 @@ See **[docs/PHASE2_BOOMI_API.md](docs/PHASE2_BOOMI_API.md)** for full setup, tok
 
 ```
 boomi-cursor-ai-poc/
+├── app.py                             # Streamlit demo UI
+├── run_ui.bat                         # Windows launcher for UI
 ├── README.md                          # You are here
 ├── docs/
 │   ├── USAGE_GUIDE.md                 # Start here — full how-to guide

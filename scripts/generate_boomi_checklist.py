@@ -315,9 +315,10 @@ def export_json_summary(sheets: dict[str, list[list[str]]], out_path: Path) -> N
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
-def main() -> None:
-    repo_root = Path(__file__).resolve().parent.parent
-    out_dir = repo_root / "output"
+def generate_checklist_artifacts(repo_root: Path | None = None) -> tuple[Path, Path]:
+    """Generate Excel checklist and JSON summary. Returns (xlsx_path, json_path)."""
+    root = repo_root or Path(__file__).resolve().parent.parent
+    out_dir = root / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     wb = Workbook()
@@ -333,6 +334,14 @@ def main() -> None:
     json_path = out_dir / "checklist_summary.json"
     wb.save(xlsx_path)
     export_json_summary(SHEETS, json_path)
+    return xlsx_path, json_path
+
+
+def main() -> None:
+    xlsx_path, json_path = generate_checklist_artifacts()
+    from openpyxl import load_workbook
+
+    wb = load_workbook(xlsx_path)
     print(f"Wrote {xlsx_path}")
     print(f"Wrote {json_path}")
     print(f"Sheets: {wb.sheetnames}")

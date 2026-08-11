@@ -223,6 +223,25 @@ def render_markdown(analysis: ProcessAnalysis, source_file: Path) -> str:
     return "\n".join(lines)
 
 
+def analyze_xml_file(
+    xml_path: Path,
+    repo_root: Path | None = None,
+    output_path: Path | None = None,
+) -> tuple[ProcessAnalysis, Path, str]:
+    """Analyze a Boomi XML file. Returns (analysis, output_path, markdown)."""
+    if not xml_path.exists():
+        raise FileNotFoundError(f"File not found: {xml_path}")
+
+    analysis = parse_process_xml(xml_path)
+    root = repo_root or Path(__file__).resolve().parent.parent
+    out_dir = root / "output" / "docs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = output_path or out_dir / f"{analysis.name}.md"
+    markdown = render_markdown(analysis, xml_path)
+    out_path.write_text(markdown, encoding="utf-8")
+    return analysis, out_path, markdown
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze Boomi process XML export")
     parser.add_argument("xml_file", type=Path, help="Path to Boomi Component XML export")
@@ -235,17 +254,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    if not args.xml_file.exists():
-        raise SystemExit(f"File not found: {args.xml_file}")
-
-    analysis = parse_process_xml(args.xml_file)
-
-    repo_root = Path(__file__).resolve().parent.parent
-    out_dir = repo_root / "output" / "docs"
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    out_path = args.output or out_dir / f"{analysis.name}.md"
-    out_path.write_text(render_markdown(analysis, args.xml_file), encoding="utf-8")
+    analysis, out_path, _ = analyze_xml_file(args.xml_file, output_path=args.output)
 
     print(f"Wrote {out_path}")
     print(f"  Shapes: {len(analysis.shapes)}")
