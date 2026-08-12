@@ -62,7 +62,7 @@
             <dragpoint name="shape4.dragpoint1" toShape="shape5" x="560.0" y="120.0"/>
           </dragpoints>
         </shape>
-        <shape image="decision_icon" name="shape5" shapetype="decision" userlabel="SAP Success?" x="576.0" y="112.0">
+        <shape image="decision_icon" name="shape5" shapetype="decision" userlabel="SAP Success" x="576.0" y="112.0">
           <configuration>
             <decision comparison="equals" property="meta.base.applicationstatuscode" value="0"/>
           </configuration>
@@ -105,9 +105,16 @@
             <dragpoint name="shape9.dragpoint1" toShape="shape8" x="928.0" y="112.0"/>
           </dragpoints>
         </shape>
-        <shape image="stop_icon" name="shape8" shapetype="stop" userlabel="" x="848.0" y="104.0">
+        <shape image="stop_icon" name="shape8" shapetype="stop" userlabel="End - Order Sync" x="848.0" y="104.0">
           <configuration>
             <stop continue="true"/>
+          </configuration>
+          <dragpoints/>
+        </shape>
+        <!-- Orphan shape for quality demo — not connected to main flow -->
+        <shape image="map_icon" name="shape_orphan" shapetype="map" userlabel="tmp test map" x="200.0" y="280.0">
+          <configuration>
+            <map mapId="map-unused" mapName="Map1"/>
           </configuration>
           <dragpoints/>
         </shape>

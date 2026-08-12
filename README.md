@@ -36,12 +36,22 @@ pip install -r requirements.txt
 ### Launch the demo UI (recommended for presentations)
 
 ```bash
-streamlit run app.py
+pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Or on Windows, double-click `run_ui.bat`.
+**Boomi Integration Studio** includes:
 
-The UI includes: **Checklist generator**, **Process analyzer**, **GO/NO-GO readiness**, and **Boomi API fetch**.
+| Page | Capability |
+|------|------------|
+| Process Studio | Quality score + fix checklist (naming, orphans, dead ends) |
+| Flow Diagram | Interactive animated process visualization (PyVis) |
+| Doc Generator | Auto TDD from XML or manual business overview |
+| Naming Standards | Official Boomi naming conventions reference |
+| Flow Playground | Draw and animate Boomi-style diagrams |
+| Deployment | Checklist + GO/NO-GO readiness |
+
+See **[docs/UI_DEMO_GUIDE.md](docs/UI_DEMO_GUIDE.md)** for the demo script.
 
 ### 2. Generate a deployment checklist (Excel)
 

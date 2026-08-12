@@ -1,0 +1,166 @@
+{
+  "source": "Boomi Help — Process design and development tips",
+  "source_url": "https://help.boomi.com/docs/Atomsphere/Integration/Process%20building/c-atm-Process_design_and_development_tips_f9c8f5ed-dd9d-48a8-b0e4-47e5d6762c4f",
+  "categories": [
+    {
+      "id": "process",
+      "title": "Process naming",
+      "rules": [
+        {
+          "id": "proc-prefix-schedule",
+          "pattern": "^\\(sch-",
+          "applies_to": "process_name",
+          "description": "Scheduled main processes should use prefix (sch-Main) or similar schedule indicator.",
+          "example_good": "(sch-Main) Order Sync Daily",
+          "example_bad": "Order_Sync_Main"
+        },
+        {
+          "id": "proc-prefix-sub",
+          "pattern": "^\\(Sub\\)",
+          "applies_to": "subprocess",
+          "description": "Sub-processes should use (Sub) prefix to clarify purpose.",
+          "example_good": "(Sub) Validate Order Payload",
+          "example_bad": "ValidateOrder"
+        },
+        {
+          "id": "proc-prefix-utility",
+          "pattern": "^\\(Utility\\)",
+          "applies_to": "utility_process",
+          "description": "Manually-run utility processes should use (Utility) prefix.",
+          "example_good": "(Utility) Replay Failed Orders",
+          "example_bad": "ReplayProcess"
+        },
+        {
+          "id": "proc-descriptive",
+          "pattern": ".{8,}",
+          "applies_to": "process_name",
+          "description": "Process names should be descriptive and context-specific (avoid cryptic abbreviations).",
+          "example_good": "Shopify Order to NetSuite Sync",
+          "example_bad": "Proc1"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Step / shape labels",
+      "rules": [
+        {
+          "id": "step-context-label",
+          "pattern": "^(?!shape\\d+$)(?!Start$)(?!Stop$).{4,}",
+          "applies_to": "shape_label",
+          "description": "Use context-specific labels instead of default generic labels (Start, Stop, shape1).",
+          "example_good": "Start - Shopify Order Listener",
+          "example_bad": "Start"
+        },
+        {
+          "id": "step-decision-question",
+          "pattern": "\\?$",
+          "applies_to": "decision_label",
+          "description": "Decision steps should be labeled as questions indicating true/false outcome.",
+          "example_good": "Is Query Successful?",
+          "example_bad": "SAP Success"
+        },
+        {
+          "id": "step-no-numeric-suffix",
+          "pattern": "^(?!.*\\b\\d{1,2}$)(?!shape\\d+).+",
+          "applies_to": "shape_label",
+          "description": "Avoid numeric suffixes; use descriptive identifiers instead.",
+          "example_good": "NetSuite Account Query by ID",
+          "example_bad": "Connector 1"
+        },
+        {
+          "id": "step-no-jargon",
+          "pattern": "^(?!.*\\b(tmp|temp|test|foo|bar|xxx)\\b).+",
+          "applies_to": "shape_label",
+          "description": "Avoid unnecessary technical jargon or internal placeholder terminology.",
+          "example_good": "Archive Success File to SFTP",
+          "example_bad": "tmp handler"
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": "Map naming",
+      "rules": [
+        {
+          "id": "map-transformation-desc",
+          "pattern": "(to|TO|To)",
+          "applies_to": "map_name",
+          "description": "Map names should describe the transformation (source to destination).",
+          "example_good": "Shopify Order JSON to NS Order XML",
+          "example_bad": "Map1"
+        },
+        {
+          "id": "map-system-profile",
+          "pattern": ".+",
+          "applies_to": "map_name",
+          "description": "Include systems and profile hints: (System) (From Profile) to (System) (To Profile).",
+          "example_good": "SAP IDoc to Salesforce Order JSON",
+          "example_bad": "Map_Order_JSON_to_IDoc"
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "title": "Connection naming",
+      "rules": [
+        {
+          "id": "conn-system-method",
+          "pattern": ".+",
+          "applies_to": "connection_id",
+          "description": "Connections should specify system and method: (System) (Method) - (Identifier).",
+          "example_good": "Shopify HTTP - PROD",
+          "example_bad": "conn-sftp-orders-prod"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Process structure & optimization",
+      "rules": [
+        {
+          "id": "struct-subprocess-threshold",
+          "threshold": 20,
+          "applies_to": "process",
+          "description": "Break down large processes (20+ steps) into logical sub-processes.",
+          "example_good": "Main process with 12 steps + 2 sub-processes",
+          "example_bad": "Single monolithic process with 35 shapes"
+        },
+        {
+          "id": "struct-error-handling",
+          "applies_to": "process",
+          "description": "Critical connector steps should be followed by Try/Catch or explicit error paths.",
+          "example_good": "Connector → Decision → Catch path",
+          "example_bad": "Long chain with no error handling"
+        },
+        {
+          "id": "struct-branch-labels",
+          "applies_to": "branch",
+          "description": "Branch steps should document each path and its purpose when complex.",
+          "example_good": "Branch: By Region (US / EU / APAC)",
+          "example_bad": "Unlabeled branch paths"
+        }
+      ]
+    },
+    {
+      "id": "error_handling",
+      "title": "Error handling",
+      "rules": [
+        {
+          "id": "err-no-global-trycatch",
+          "applies_to": "process",
+          "description": "Avoid a single Try/Catch at the start of a schedule main process — it obscures error source.",
+          "example_good": "Try/Catch after each critical connector",
+          "example_bad": "One Try/Catch wrapping entire process"
+        },
+        {
+          "id": "err-connector-followup",
+          "applies_to": "connector",
+          "description": "Connectors performing queries should have appropriate error handling after them.",
+          "example_good": "Query connector → Decision on status → Error notify",
+          "example_bad": "Query connector with no status check"
+        }
+      ]
+    }
+  ]
+}

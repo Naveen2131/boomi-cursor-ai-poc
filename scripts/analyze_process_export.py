@@ -21,6 +21,8 @@ class ShapeInfo:
     map_name: str = ""
     next_shapes: list[str] = field(default_factory=list)
     details: dict[str, str] = field(default_factory=dict)
+    x: float = 0.0
+    y: float = 0.0
 
 
 @dataclass
@@ -70,8 +72,10 @@ def parse_process_xml(xml_path: Path) -> ProcessAnalysis:
         shape_type = shape.attrib.get("shapetype", "unknown")
         shape_name = shape.attrib.get("name", "")
         label = shape.attrib.get("userlabel") or shape_name
+        x = float(shape.attrib.get("x", 0) or 0)
+        y = float(shape.attrib.get("y", 0) or 0)
 
-        info = ShapeInfo(name=shape_name, shape_type=shape_type, label=label)
+        info = ShapeInfo(name=shape_name, shape_type=shape_type, label=label, x=x, y=y)
 
         for dp in shape.findall(".//dragpoint"):
             to_shape = dp.attrib.get("toShape", "")
